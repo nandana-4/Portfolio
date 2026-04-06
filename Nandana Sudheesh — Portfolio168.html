@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandana Sudheesh — Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: #7F77DD;
+    --accent-light: #EEEDFE;
+    --accent-dark: #3C3489;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --bg: #f8f8fc;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: rgba(0,0,0,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+  nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .nav-logo { font-size: 16px; font-weight: 700; color: var(--accent-dark); letter-spacing: -0.5px; }
+
+  /* Back to TOC link */
+  .back-toc {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted); text-decoration: none;
+    margin-bottom: 1.5rem; padding: 5px 12px;
+    border: 1px solid var(--border); border-radius: 20px;
+    background: var(--card); transition: all 0.2s;
+  }
+  .back-toc:hover { color: var(--accent-dark); border-color: #CECBF6; background: var(--accent-light); }
+
+  .wrapper { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 5rem 0 4rem; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  section[id] { scroll-margin-top: 68px; }
+
+  /* HERO */
+  .hero {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1.25rem; padding: 4rem 0 2rem;
+  }
+  .avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700; color: white; letter-spacing: -1px;
+  }
+  .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .hero .desc { color: var(--muted); font-size: 15px; max-width: 500px; line-height: 1.75; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .badge {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: var(--accent-light); color: var(--accent-dark); border: 1px solid #CECBF6;
+  }
+  .badge.teal { background: var(--teal-light); color: #085041; border-color: #9FE1CB; }
+  .badge.coral { background: var(--coral-light); color: #4A1B0C; border-color: #F5C4B3; }
+
+  /* Social links row */
+  .social-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    border: 1px solid var(--border);
+    background: var(--card); color: var(--text);
+  }
+  .social-btn:hover { background: var(--accent-light); border-color: #CECBF6; color: var(--accent-dark); }
+  .social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-top: 2rem;
+  }
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem; text-align: center;
+  }
+  .info-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 6px; }
+  .info-card .value { font-size: 14px; font-weight: 600; color: var(--text); }
+
+  .section-title { font-size: 22px; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+  .section-title span { color: var(--accent); }
+
+  /* Generic card */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem;
+  }
+  .card h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .card p, .card li { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .card ul { padding-left: 1.2rem; }
+
+  .goal-box {
+    background: var(--accent-light); border: 1px solid #CECBF6;
+    border-radius: 14px; padding: 1.5rem; margin-top: 1rem;
+  }
+  .goal-box h3 { font-size: 14px; font-weight: 600; color: var(--accent-dark); margin-bottom: 8px; }
+  .goal-box p { font-size: 14px; color: #534AB7; line-height: 1.75; }
+
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 1rem; }
+  .skill-chip {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    font-weight: 500; color: var(--text); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .skill-chip::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    height: 3px; width: var(--pct, 60%); background: var(--accent);
+  }
+  .skill-chip.teal::before { background: var(--teal); }
+  .skill-chip.coral::before { background: var(--coral); }
+  .skill-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* Work cards */
+  .work-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 12px;
+  }
+  .work-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .work-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .work-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .tag { background: var(--accent-light); color: var(--accent-dark); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .tag.teal { background: var(--teal-light); color: #085041; }
+  .tag.coral { background: var(--coral-light); color: #712B13; }
+
+  /* Hackathon card accent */
+  .hack-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 12px;
+  }
+  .hack-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .hack-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hack-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+  /* Workshop card accent */
+  .workshop-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 12px;
+  }
+  .workshop-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .workshop-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .workshop-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+  /* Two-column grid for Hackathons + Workshops side by side */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .col-title {
+    font-size: 15px; font-weight: 700; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .col-title .pill {
+    font-size: 11px; font-weight: 500; padding: 2px 10px;
+    border-radius: 20px; background: var(--accent-light);
+    color: var(--accent-dark); border: 1px solid #CECBF6;
+  }
+  .col-title .pill.teal { background: var(--teal-light); color: #085041; border-color: #9FE1CB; }
+
+  /* Roadmap */
+  .roadmap { position: relative; padding-left: 24px; margin-top: 1rem; }
+  .roadmap::before {
+    content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--border);
+  }
+  .road-item { position: relative; margin-bottom: 1.25rem; }
+  .road-item::before {
+    content: ''; position: absolute; left: -20px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .road-item.done::before { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+  .road-item.future::before { background: var(--bg); border: 2px solid #ccc; box-shadow: none; }
+  .road-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .road-item p { font-size: 13px; color: var(--muted); }
+  .road-item .period { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+  /* Certs */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .cert-card h4 { font-size: 13px; font-weight: 600; }
+  .cert-card p { font-size: 12px; color: var(--muted); }
+  .cert-status { font-size: 11px; font-weight: 500; color: var(--teal); background: var(--teal-light); padding: 2px 10px; border-radius: 20px; width: fit-content; }
+  .cert-status.planned { color: var(--coral); background: var(--coral-light); }
+
+  /* Reflect */
+  .reflect-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem; margin-bottom: 12px;
+  }
+  .reflect-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--accent-dark); }
+  .reflect-card p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .contact-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; text-align: center;
+  }
+  .contact-item .icon { font-size: 22px; margin-bottom: 8px; }
+  .contact-item h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .contact-item p { font-size: 12px; color: var(--muted); }
+  .contact-item a { font-size: 12px; color: var(--accent); text-decoration: none; word-break: break-all; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  .closing-note {
+    background: var(--accent-light); border: 1px solid #CECBF6;
+    border-radius: 14px; padding: 1.75rem; text-align: center; margin-top: 1.5rem;
+  }
+  .closing-note p { font-size: 14px; color: #534AB7; line-height: 1.75; }
+  .closing-note .sig { margin-top: 12px; font-weight: 600; color: var(--accent-dark); font-size: 14px; }
+
+  /* Table of Contents */
+  .toc-grid { display: flex; flex-direction: column; gap: 10px; }
+  .toc-item {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    text-decoration: none; color: var(--text);
+    transition: all 0.2s;
+  }
+  .toc-item:hover { border-color: #CECBF6; background: var(--accent-light); transform: translateX(4px); }
+  .toc-num {
+    font-size: 22px; font-weight: 700; color: #CECBF6;
+    min-width: 36px; line-height: 1;
+  }
+  .toc-item:hover .toc-num { color: var(--accent); }
+  .toc-body { flex: 1; }
+  .toc-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; color: var(--text); }
+  .toc-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .toc-arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+  .toc-item:hover .toc-arrow { transform: translateX(4px); color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 10px 1rem; height: auto; flex-wrap: wrap; gap: 6px; }
+    .nav-links { gap: 2px; }
+    .nav-link { padding: 6px 8px; font-size: 12px; }
+    .wrapper { padding: 0 1rem; }
+    .hero h1 { font-size: 26px; }
+    section { padding: 3rem 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">NS · Portfolio</div>
+</nav>
+
+<!-- HOME / COVER PAGE -->
+<section id="home">
+  <div class="wrapper">
+    <div class="hero">
+      <div class="avatar">NS</div>
+      <div>
+        <h1>Nandana <span>Sudheesh</span></h1>
+        <p class="sub">B.Tech Computer Science · 1st Year · VIT Vellore</p>
+      </div>
+      <p class="desc">Aspiring AI/ML Engineer passionate about building intelligent systems that solve real-world problems. Currently exploring the foundations of machine learning, algorithms, and data science.</p>
+      <div class="badge-row">
+        <span class="badge">AI / ML Enthusiast</span>
+        <span class="badge teal">Computer Science</span>
+        <span class="badge coral">Problem Solver</span>
+        <span class="badge">VIT '29</span>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="label">Register No.</div><div class="value">25BCE2135</div></div>
+      <div class="info-card"><div class="label">Course</div><div class="value">B.Tech CSE</div></div>
+      <div class="info-card"><div class="label">Semester</div><div class="value">2nd Semester</div></div>
+      <div class="info-card"><div class="label">Batch</div><div class="value">2025 – 2029</div></div>
+      <div class="info-card"><div class="label">Department</div><div class="value">SCOPE</div></div>
+      <div class="info-card"><div class="label">Course Title</div><div class="value">Technical English Communication Lab</div></div>
+      <div class="info-card"><div class="label">Course Code</div><div class="value">BAENG101P</div></div>
+      <div class="info-card"><div class="label">Faculty Name</div><div class="value">Dr. Senguttuvan M</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="toc">
+  <div class="wrapper">
+    <h2 class="section-title">Table of <span>Contents</span></h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem;">Click any section below to jump straight to it.</p>
+    <div class="toc-grid">
+
+      <a class="toc-item" href="#home">
+        <div class="toc-num">01</div>
+        <div class="toc-body">
+          <div class="toc-title">Cover Page</div>
+          <div class="toc-desc">Name, register number, course title, faculty name and semester</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#about">
+        <div class="toc-num">02</div>
+        <div class="toc-body">
+          <div class="toc-title">Profile / About Me</div>
+          <div class="toc-desc">Short academic profile, interests, strengths, CGPA and career goal</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#skills">
+        <div class="toc-num">03</div>
+        <div class="toc-body">
+          <div class="toc-title">Skills Section</div>
+          <div class="toc-desc">Communication, teamwork, technical, digital, language and leadership skills</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#work">
+        <div class="toc-num">04</div>
+        <div class="toc-body">
+          <div class="toc-title">Best Academic Work</div>
+          <div class="toc-desc">Reports, assignments, projects and club memberships</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#hackathons">
+        <div class="toc-num">05</div>
+        <div class="toc-body">
+          <div class="toc-title">Hackathons &amp; Workshops</div>
+          <div class="toc-desc">SIH, HackVIT and VIT workshops in Web Dev &amp; AI/ML</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#certs">
+        <div class="toc-num">06</div>
+        <div class="toc-body">
+          <div class="toc-title">Certifications &amp; Learning</div>
+          <div class="toc-desc">Online courses, seminars and active certifications</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#goals">
+        <div class="toc-num">07</div>
+        <div class="toc-body">
+          <div class="toc-title">Goals &amp; Reflection</div>
+          <div class="toc-desc">What I have learned, what I want to improve and 5-year vision</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+      <a class="toc-item" href="#contact">
+        <div class="toc-num">08</div>
+        <div class="toc-body">
+          <div class="toc-title">Contact &amp; Connect</div>
+          <div class="toc-desc">Email, GitHub, LinkedIn and campus details</div>
+        </div>
+        <div class="toc-arrow">&#8594;</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="card">
+      <h3><span class="dot"></span> Who I am</h3>
+      <p>I'm Nandana Sudheesh, a first-year B.Tech Computer Science student at Vellore Institute of Technology. I'm driven by curiosity about how machines can learn, reason, and solve problems. From my earliest days studying programming fundamentals, I've been drawn to the intersection of mathematics and computing — which led me naturally toward Artificial Intelligence and Machine Learning.</p>
+    </div>
+    <div class="info-grid" style="margin-bottom:1rem;">
+      <div class="info-card"><div class="label">CGPA</div><div class="value" style="color:var(--teal);font-size:20px;">9.1 <span style="font-size:12px;color:var(--muted);font-weight:400;">/ 10</span></div></div>
+      <div class="info-card"><div class="label">Career Goal</div><div class="value">AI / ML Engineer</div></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span> Interests</h3>
+      <ul>
+        <li>Machine Learning algorithms and model training</li>
+        <li>Neural networks and deep learning architectures</li>
+        <li>Data analysis and pattern recognition</li>
+        <li>Python programming and scientific computing</li>
+        <li>Mathematics — linear algebra and statistics</li>
+      </ul>
+    </div>
+    <div class="goal-box">
+      <h3>Career Vision</h3>
+      <p>My goal is to become an AI/ML Engineer who builds systems that create meaningful impact — whether in healthcare diagnostics, natural language understanding, or intelligent automation. I plan to build a strong foundation now and grow into research and applied ML roles over the coming years.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Skills &amp; <span>Competencies</span></h2>
+    <div class="card">
+      <h3><span class="dot"></span> Technical skills</h3>
+      <div class="skill-grid">
+        <div class="skill-chip" style="--pct:70%">Python<div class="skill-sub">Learning</div></div>
+        <div class="skill-chip" style="--pct:60%">C Programming<div class="skill-sub">Fundamentals</div></div>
+        <div class="skill-chip teal" style="--pct:55%">Data Structures<div class="skill-sub">In progress</div></div>
+        <div class="skill-chip teal" style="--pct:40%">ML Concepts<div class="skill-sub">Exploring</div></div>
+        <div class="skill-chip" style="--pct:65%">Mathematics<div class="skill-sub">Linear Algebra</div></div>
+        <div class="skill-chip coral" style="--pct:45%">Statistics<div class="skill-sub">Basics</div></div>
+        <div class="skill-chip" style="--pct:75%">HTML / CSS<div class="skill-sub">Familiar</div></div>
+        <div class="skill-chip teal" style="--pct:50%">Git & GitHub<div class="skill-sub">Learning</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span> Soft skills</h3>
+      <div class="skill-grid">
+        <div class="skill-chip" style="--pct:80%">Communication<div class="skill-sub">Strong</div></div>
+        <div class="skill-chip teal" style="--pct:85%">Teamwork<div class="skill-sub">Strong</div></div>
+        <div class="skill-chip" style="--pct:75%">Analytical Thinking<div class="skill-sub">Developing</div></div>
+        <div class="skill-chip coral" style="--pct:70%">Time Management<div class="skill-sub">Improving</div></div>
+        <div class="skill-chip" style="--pct:80%">Leadership<div class="skill-sub">Growing</div></div>
+        <div class="skill-chip teal" style="--pct:85%">Curiosity<div class="skill-sub">Always</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Academic <span>Work</span></h2>
+    <div class="work-card">
+      <h3>Student Portfolio — BAENG101P</h3>
+      <div class="meta"><span>Technical English Communication Lab</span><span class="tag">Semester 2</span></div>
+      <p>Created a comprehensive academic portfolio as part of the Technical English Communication Lab. Developed structured written content, organised academic achievements, and reflected on learning goals using professional formatting techniques.</p>
+    </div>
+    <div class="work-card">
+      <h3>Programming Assignments — C & Python</h3>
+      <div class="meta"><span>Problem Solving and Object-Oriented Programming</span><span class="tag">Semester 1 & 2</span></div>
+      <p>Completed foundational programming exercises covering loops, functions, arrays, and basic algorithms in C. Currently exploring Python for data-centric applications with a focus on numerical computation using libraries like NumPy.</p>
+    </div>
+    <div class="work-card">
+      <h3>Mathematics for Computing</h3>
+      <div class="meta"><span>Linear Algebra, Probability & Statistics</span><span class="tag">Core Subject</span></div>
+      <p>Studying mathematical foundations critical for machine learning — matrices, eigenvalues, probability distributions, and statistical inference. These concepts directly support my AI/ML career interest.</p>
+    </div>
+    <div class="card" style="margin-top:1rem;">
+      <h3><span class="dot"></span> Club memberships</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:0.5rem;">
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:12px;background:var(--accent-light);border-radius:10px;border:1px solid #CECBF6;">
+          <div style="font-size:22px;line-height:1;">🤖</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--accent-dark);margin-bottom:3px;">IEEE Robotics & Automation Society (RAS)</div>
+            <div style="font-size:12px;color:#534AB7;margin-bottom:6px;">Active Member · VIT Vellore Chapter</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7;">Actively engaged with the IEEE RAS club, participating in sessions centred around robotics, automation, and intelligent systems. The club provides a platform to explore cutting-edge research and collaborate with peers who share an interest in AI and autonomous technologies.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:12px;background:var(--teal-light);border-radius:10px;border:1px solid #9FE1CB;">
+          <div style="font-size:22px;line-height:1;">⚡</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#085041;margin-bottom:3px;">Electronics Club</div>
+            <div style="font-size:12px;color:#0F6E56;margin-bottom:6px;">Active Member · VIT Vellore</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7;">An active member of the Electronics Club, gaining hands-on exposure to hardware fundamentals, circuit design, and embedded systems. This experience complements my software interests by grounding me in the physical layer of intelligent machines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HACKATHONS & WORKSHOPS -->
+<section id="hackathons">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Hackathons &amp; <span>Workshops</span></h2>
+    <div class="two-col">
+
+      <!-- Hackathons column -->
+      <div>
+        <div class="col-title">
+          🏆 Hackathons
+          <span class="pill">2 participated</span>
+        </div>
+
+        <div class="hack-card">
+          <h3>Smart India Hackathon (SIH)</h3>
+          <div class="meta">
+            <span class="tag coral">National Level</span>
+            <span>2025</span>
+          </div>
+          <p>Participated in India's biggest hackathon organised by the Government of India. Collaborated with a team to develop an innovative tech solution addressing a real-world problem statement. Gained hands-on experience with rapid prototyping, team collaboration, and presenting ideas under time pressure.</p>
+        </div>
+
+        <div class="hack-card">
+          <h3>HackVIT — Internal Hackathon</h3>
+          <div class="meta">
+            <span class="tag coral">Intra-University</span>
+            <span>2025</span>
+          </div>
+          <p>Took part in VIT's internal hackathon, working as part of a cross-disciplinary team to ideate and prototype a software solution within 24 hours. Strengthened skills in problem decomposition, rapid development, and technical communication.</p>
+        </div>
+      </div>
+
+      <!-- Workshops column -->
+      <div>
+        <div class="col-title">
+          🛠 Workshops
+          <span class="pill teal">2 completed</span>
+        </div>
+
+        <div class="workshop-card">
+          <h3>Web Development Workshop</h3>
+          <div class="meta">
+            <span class="tag teal">VIT · SCOPE</span>
+            <span>2025</span>
+          </div>
+          <p>Attended a hands-on workshop covering core web development concepts — HTML, CSS, JavaScript, and responsive design principles. Built small projects to practise frontend skills and understand how modern web applications are structured.</p>
+        </div>
+
+        <div class="workshop-card">
+          <h3>AI/ML Foundations Workshop</h3>
+          <div class="meta">
+            <span class="tag teal">VIT · SCOPE</span>
+            <span>2025</span>
+          </div>
+          <p>Participated in an introductory AI/ML workshop that covered supervised learning concepts, data preprocessing, and a hands-on Python session using scikit-learn. Reinforced my motivation to pursue a career in machine learning engineering.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Certifications &amp; <span>Learning</span></h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">📘</div>
+        <h4>Python for Everybody</h4>
+        <p>Coursera / University of Michigan</p>
+        <span class="cert-status planned">Enrolled</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <h4>Machine Learning Specialization</h4>
+        <p>Coursera / Andrew Ng</p>
+        <span class="cert-status planned">Planned · Year 2</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🧮</div>
+        <h4>Mathematics for ML</h4>
+        <p>Coursera / Imperial College London</p>
+        <span class="cert-status planned">Planned</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <h4>BAENG101P</h4>
+        <p>Technical English Comm. Lab · VIT</p>
+        <span class="cert-status">In Progress</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔬</div>
+        <h4>Deep Learning Specialization</h4>
+        <p>Coursera / deeplearning.ai</p>
+        <span class="cert-status planned">Planned · Year 3</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💻</div>
+        <h4>VIT Tech Workshops</h4>
+        <p>Seminars & Club Activities</p>
+        <span class="cert-status planned">Actively Joining</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Goals &amp; <span>Reflection</span></h2>
+    <div class="reflect-card">
+      <h3>What I've learned so far</h3>
+      <p>My first year at VIT has been a foundational one. I've learned that programming is more than syntax — it's about breaking complex problems into smaller, manageable pieces. Studying C helped me understand how memory and logic work at a low level, while Python has opened up a world of possibilities for data and AI. Most importantly, I've learned that consistency and curiosity matter more than talent.</p>
+    </div>
+    <div class="reflect-card">
+      <h3>What I want to improve</h3>
+      <p>I want to strengthen my mathematical foundations — especially linear algebra and probability — as these are critical for machine learning. I also want to improve my ability to read and implement research papers, build projects from scratch, and contribute to open-source AI repositories. Time management and structured self-study habits are also areas I'm actively working on.</p>
+    </div>
+    <div class="reflect-card">
+      <h3>What remains to be developed</h3>
+      <p>Hands-on experience with real datasets, familiarity with ML frameworks like TensorFlow and PyTorch, and exposure to end-to-end AI project pipelines are my key development areas. I also want to develop stronger communication skills to present technical ideas clearly to non-technical audiences — a crucial skill for any engineer.</p>
+    </div>
+    <div class="goal-box">
+      <h3>5-year vision</h3>
+      <p>By 2030, I envision myself as an AI/ML Engineer contributing to meaningful projects — building models that help solve real societal challenges in areas like healthcare, climate, or education. I aim to graduate from VIT with a strong portfolio of projects, at least one published work or significant open-source contribution, and a role at an organisation that values innovation and impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrapper">
+    <a class="back-toc" href="#toc">&#8592; Back to contents</a>
+    <h2 class="section-title">Contact &amp; <span>Connect</span></h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="icon">🎓</div>
+        <h4>Institution</h4>
+        <p>Vellore Institute of Technology</p>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📧</div>
+        <h4>Student Email</h4>
+        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="046a656a60656a652a7771606c6161776c3634363144726d7077707160616a702a65672a6d6a">[email&#160;protected]</a></p>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🆔</div>
+        <h4>Register No.</h4>
+        <p>25BCE2135</p>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📍</div>
+        <h4>Campus</h4>
+        <p>VIT Vellore, Tamil Nadu</p>
+      </div>
+      <div class="contact-item">
+        <div class="icon">💻</div>
+        <h4>GitHub</h4>
+        <a href="https://github.com/nandana-4" target="_blank">github.com/nandana-4</a>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🔗</div>
+        <h4>LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/nandana-sudheesh-6314103bb" target="_blank">nandana-sudheesh</a>
+      </div>
+    </div>
+    <div class="closing-note">
+      <p>Thank you for visiting my portfolio. I'm a student at the very beginning of my journey into AI and Machine Learning — eager to learn, contribute, and grow. I look forward to every opportunity that helps me move one step closer to building intelligent systems that matter.</p>
+      <div class="sig">— Nandana Sudheesh · 25BCE2135</div>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function setActive() {
+    let current = 'home';
+    sections.forEach(sec => {
+      if (sec.getBoundingClientRect().top <= 90) {
+        current = sec.getAttribute('id');
+    
